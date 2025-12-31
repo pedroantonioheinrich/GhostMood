@@ -1,0 +1,215 @@
+/* --- GHOSTMOOD: CORES DE ESTRUTURA (VERSÃO FINAL BLINDADA) --- */
+
+/* MODO CYBERPUNK (REFINADO) */
+html.mood-cyberpunk body {
+  background-color: #0f0a1a !important;
+}
+html.mood-cyberpunk p,
+html.mood-cyberpunk span:not(.avatar),
+html.mood-cyberpunk div:not(:has(img)),
+html.mood-cyberpunk li,
+html.mood-cyberpunk .selected,
+html.mood-cyberpunk [aria-current="page"] {
+  color: #0dcf7e !important;
+}
+html.mood-cyberpunk h1,
+html.mood-cyberpunk h2,
+html.mood-cyberpunk h3,
+html.mood-cyberpunk b,
+html.mood-cyberpunk strong {
+  color: #ff00ff !important;
+  letter-spacing: 1px;
+}
+html.mood-cyberpunk a {
+  color: #00f2ff !important;
+  transition: all 0.3s ease;
+}
+html.mood-cyberpunk a:hover {
+  color: #ff00ff !important;
+  text-shadow: 0 0 10px #ff00ff;
+}
+
+/* MODO MATRIX (VERDE DIGITAL - UX REFINADO) */
+html.mood-matrix body {
+  background-color: #1e201e !important;
+}
+html.mood-matrix p,
+html.mood-matrix span:not(.avatar),
+html.mood-matrix li,
+html.mood-matrix div:not(:has(img)),
+html.mood-matrix .selected {
+  color: #00ff41 !important;
+  font-family: "Consolas", "Courier New", monospace !important;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+}
+html.mood-matrix h1,
+html.mood-matrix h2,
+html.mood-matrix h3 {
+  color: #58ac58 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+html.mood-matrix a {
+  color: #1ac745 !important;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* MODO RETRO TV */
+html.mood-retro body {
+  background-color: #1a1a1a !important;
+}
+@media (prefers-color-scheme: light) {
+  html.mood-retro body {
+    background-color: #d3d3d3 !important;
+  }
+}
+html.mood-retro p,
+html.mood-retro span:not(.avatar),
+html.mood-retro .selected {
+  color: #727272 !important;
+}
+html.mood-retro h1,
+html.mood-retro h2,
+html.mood-retro h3,
+html.mood-retro a {
+  color: #5a5a5a !important;
+}
+html.mood-retro::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.3;
+}
+
+/* MODO VAPORWAVE */
+html.mood-vaporwave body {
+  background-color: #ffccff !important;
+}
+@media (prefers-color-scheme: dark) {
+  html.mood-vaporwave body {
+    background-color: #2d1b33 !important;
+  }
+  html.mood-vaporwave p,
+  html.mood-vaporwave span:not(.avatar),
+  html.mood-vaporwave .selected {
+    color: #ff71ce !important;
+  }
+}
+html.mood-vaporwave p,
+html.mood-vaporwave span:not(.avatar) {
+  color: #930ebb !important;
+}
+html.mood-vaporwave h1,
+html.mood-vaporwave h2,
+html.mood-vaporwave h3,
+html.mood-vaporwave a {
+  color: #258f78 !important;
+}
+html.mood-vaporwave::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 113, 206, 0.1),
+    rgba(1, 205, 254, 0.1)
+  ) !important;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* MODO GRÊMIO */
+html.mood-gremio body {
+  background-color: #000000 !important;
+}
+@media (prefers-color-scheme: light) {
+  html.mood-gremio body {
+    background-color: #ffffff !important;
+  }
+}
+html.mood-gremio p,
+html.mood-gremio span:not(.avatar),
+html.mood-gremio .selected {
+  color: #0d80bf !important;
+}
+html.mood-gremio h1,
+html.mood-gremio h2,
+html.mood-gremio h3,
+html.mood-gremio a {
+  color: #a58326 !important;
+  text-shadow: 0 0 2px rgba(13, 128, 191, 0.5);
+}
+html.mood-gremio b,
+html.mood-gremio strong {
+  color: #0d80bf !important;
+}
+
+/* MODO PERSONALIZADO (CUSTOM) */
+html.mood-custom body {
+  background-color: var(--ghost-bg) !important;
+}
+html.mood-custom p,
+html.mood-custom span:not(.avatar),
+html.mood-custom div:not(:has(img)),
+html.mood-custom .selected {
+  color: var(--ghost-text) !important;
+}
+html.mood-custom h1,
+html.mood-custom h2,
+html.mood-custom h3,
+html.mood-custom a,
+html.mood-custom b,
+html.mood-custom strong {
+  color: var(--ghost-accent) !important;
+}
+
+/* --- BLOCO DE ANIQUILAÇÃO DE VARIÁVEIS (CORREÇÃO GITHUB/FACEBOOK) --- */
+/* Esta regra "mata" as cores originais de botões de destaque que usam variáveis do site */
+html[class*="mood-"] .selected,
+html[class*="mood-"] .filter-item.selected,
+html[class*="mood-"] [aria-selected="true"],
+html[class*="mood-"] [aria-current],
+html[class*="mood-"] [class*="emphasis"] {
+  background-color: rgba(
+    128,
+    128,
+    128,
+    0.15
+  ) !important; /* Fundo neutro quase transparente */
+  color: inherit !important;
+  border-color: currentColor !important;
+  /* Reseta as variáveis do GitHub/FB que causam o conflito visual */
+  --bgColor-accent-emphasis: transparent !important;
+  --fgColor-onEmphasis: inherit !important;
+}
+
+/* --- PROTEÇÃO UNIVERSAL DE IMAGENS E MÍDIA --- */
+html[class*="mood-"] img,
+html[class*="mood-"] video,
+html[class*="mood-"] .avatar,
+html[class*="mood-"] [style*="background-image"],
+html[class*="mood-"] svg {
+  filter: none !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+body {
+  transition: background-color 0.4s ease, color 0.4s ease !important;
+}

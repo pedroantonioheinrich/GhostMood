@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        --bg-color: #0f0f17;
+        --card-bg: #1a1a2e;
+        --text-color: #ffffff;
+        --accent-cyber: #ff00ff;
+        --accent-retro: #ff8c00;
+        --accent-vapor: #00f2ff;
+        --accent-matrix: #00ff41;
+        --accent-gremio: #0d80bf;
+        --accent-custom: #ffffff;
+      }
+
+      body {
+        width: 280px;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 15px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+      }
+      .header img {
+        width: 24px;
+        height: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0;
+        background: linear-gradient(
+          45deg,
+          var(--accent-cyber),
+          var(--accent-vapor)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .mood-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mood-card {
+        background: var(--card-bg);
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mood-card:hover {
+        transform: translateY(-2px);
+        border-color: #555;
+      }
+      .mood-info b {
+        display: block;
+        font-size: 14px;
+      }
+      .mood-info span {
+        font-size: 11px;
+        color: #aaa;
+      }
+
+      /* Painel Custom */
+      #custom-settings {
+        display: none;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid #444;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: -5px;
+      }
+      .color-field {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      input[type="color"] {
+        border: none;
+        width: 35px;
+        height: 20px;
+        cursor: pointer;
+        background: none;
+      }
+
+      .btn-apply {
+        width: 100%;
+        background: #00ffcc;
+        color: #000;
+        border: none;
+        padding: 6px;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 5px;
+        font-size: 11px;
+      }
+      .btn-apply:hover {
+        background: #ffffff;
+      }
+
+      .mood-card[data-mood="custom"]:hover {
+        border-color: var(--accent-custom);
+      }
+      .btn-reset {
+        margin-top: 20px;
+        width: 100%;
+        background: transparent;
+        border: 1px dashed #444;
+        color: #888;
+        padding: 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .btn-reset:hover {
+        color: #fff;
+        border-color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="GhostMood.png" alt="Logo" />
+      <h2>GhostMood</h2>
+    </div>
+
+    <div class="mood-container">
+      <div class="mood-card" data-mood="cyberpunk">
+        <div class="mood-info">
+          <b>Cyberpunk</b><span>Verde & Rosa Neon</span>
+        </div>
+      </div>
+      <div class="mood-card" data-mood="matrix">
+        <div class="mood-info"><b>Matrix</b><span>Digital Rain</span></div>
+      </div>
+      <div class="mood-card" data-mood="gremio">
+        <div class="mood-info"><b>Grêmio</b><span>Azul e Preto</span></div>
+      </div>
+
+      <div class="mood-card" data-mood="custom">
+        <div class="mood-info">
+          <b>Personalizado</b><span>Crie suas cores</span>
+        </div>
+      </div>
+
+      <div id="custom-settings">
+        <div class="color-field">
+          <span>Fundo</span><input type="color" id="customBg" value="#121212" />
+        </div>
+        <div class="color-field">
+          <span>Texto</span
+          ><input type="color" id="customText" value="#ffffff" />
+        </div>
+        <div class="color-field">
+          <span>Destaque</span
+          ><input type="color" id="customAccent" value="#00ffcc" />
+        </div>
+        <button class="btn-apply" id="applyCustom">APLICAR E RECARREGAR</button>
+      </div>
+
+      <div class="mood-card" data-mood="retro">
+        <div class="mood-info"><b>Retro TV</b><span>Anos 70</span></div>
+      </div>
+      <div class="mood-card" data-mood="vaporwave">
+        <div class="mood-info"><b>Vaporwave</b><span>Pastel Relax</span></div>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="resetMood">Remover Filtros</button>
+    <script src="popup.js"></script>
+  </body>
+</html>
